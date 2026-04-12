@@ -111,21 +111,54 @@ document
       return;
     }
 
-    const orderId = "OD" + Math.floor(1000 + Math.random() * 9000);
-    const date = new Date();
-    const dateString = `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
+    if (cartData.length === 0) {
+      alert("Giỏ hàng trống!");
+      return;
+    }
 
-    // Hiển thị thông tin vào modal
-    orderDetails.innerHTML = `
-      Mã đơn hàng: <strong>${orderId}</strong><br>
-      Khách: ${name}<br>
-      Thanh toán: ${payment}<br>
-      Ngày giờ: ${dateString}<br><br>
-      Cảm ơn bạn đã đặt hàng tại <b>Cơm Nhà Ông Bảy</b>!
-    `;
+    let totalPrice = 0;
+    cartData.forEach(item => totalPrice += item.price);
 
-    modal.style.display = "flex";
-    localStorage.removeItem("cart");
+    const payload = {
+      name, 
+      phone, 
+      address, 
+      paymentMethod: payment, 
+      cart: cartData, 
+      totalPrice
+    };
+
+    fetch("../api/create_order.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.status === "success") {
+        const orderId = data.orderId;
+        const date = new Date();
+        const dateString = `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
+
+        // Hiển thị thông tin vào modal
+        orderDetails.innerHTML = `
+          Mã đơn hàng: <strong>${orderId}</strong><br>
+          Khách: ${name}<br>
+          Thanh toán: ${payment}<br>
+          Ngày giờ: ${dateString}<br><br>
+          Cảm ơn bạn đã đặt hàng tại <b>Cơm Nhà Ông Bảy</b>!
+        `;
+
+        modal.style.display = "flex";
+        localStorage.removeItem("cart");
+      } else {
+        alert("Lỗi đặt hàng: " + data.message);
+      }
+    })
+    .catch(err => {
+      console.error(err);
+      alert("Lỗi kết nối tới Server, vui lòng thử lại!");
+    });
   });
 
 // Đóng modal khi bấm nút X

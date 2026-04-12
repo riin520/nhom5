@@ -1,203 +1,5 @@
 // ============ DỮ LIỆU MÓN ĂN ============ //
-const menuData = [
-  {
-    id: 1,
-    name: "Cơm chiên Dương Châu",
-    price: 85000,
-    img: "../img/img-monan/comchienduongchau.png",
-    category: "Cơm",
-  },
-  {
-    id: 2,
-    name: "Cơm chiên cá mặn",
-    price: 99000,
-    img: "../img/img-monan/comchiencaman.png",
-    category: "Cơm",
-  },
-  {
-    id: 3,
-    name: "Cơm chiên hải sản",
-    price: 99000,
-    img: "../img/img-monan/comchienhaisan.png",
-    category: "Cơm",
-  },
-  {
-    id: 4,
-    name: "Cơm trắng (thố)",
-    price: 30000,
-    img: "../img/img-monan/comtrang.png",
-    category: "Cơm",
-  },
-  {
-    id: 5,
-    name: "Cơm chiên dưa bò",
-    price: 99000,
-    img: "../img/img-monan/comchienduabo.png",
-    category: "Cơm",
-  },
-  {
-    id: 6,
-    name: "Canh cua rau đay",
-    price: 129000,
-    img: "../img/img-monan/canh-cua-rau-day.png",
-    category: "Canh",
-  },
-  {
-    id: 7,
-    name: "Canh chua cá lóc",
-    price: 129000,
-    img: "../img/img-monan/canhchuacaloc.png",
-    category: "Canh",
-  },
-  {
-    id: 8,
-    name: "Canh khổ qua nhồi thịt",
-    price: 99000,
-    img: "../img/img-monan/canhkhoquanhoithit.png",
-    category: "Canh",
-  },
-  {
-    id: 9,
-    name: "Canh khoai mỡ",
-    price: 129000,
-    img: "../img/img-monan/canhkhoaimo.png",
-    category: "Canh",
-  },
-  {
-    id: 10,
-    name: "Canh bí đỏ thịt bằm",
-    price: 129000,
-    img: "../img/img-monan/canhbido.png",
-    category: "Canh",
-  },
-  {
-    id: 11,
-    name: "Cá bống kho tiêu",
-    price: 129000,
-    img: "../img/img-monan/cabongkhotieu.png",
-    category: "Cá",
-  },
-  {
-    id: 12,
-    name: "Cá thu sốt cà",
-    price: 109000,
-    img: "../img/img-monan/cathusotca.png",
-    category: "Cá",
-  },
-  {
-    id: 13,
-    name: "Cá diêu hồng chiên xù",
-    price: 109000,
-    img: "../img/img-monan/cadieuhongchien.png",
-    category: "Cá",
-  },
-  {
-    id: 14,
-    name: "Chả cá thác lác chiên thì là",
-    price: 109000,
-    img: "../img/img-monan/thaclachien.png",
-    category: "Cá",
-  },
-  {
-    id: 15,
-    name: "Thịt kho tiêu",
-    price: 109000,
-    img: "../img/img-monan/thitkhotieu.png",
-    category: "thịt",
-  },
-  {
-    id: 16,
-    name: "Thịt luộc cà pháo",
-    price: 109000,
-    img: "../img/img-monan/thitluoccaphao.png",
-    category: "thịt",
-  },
-  {
-    id: 17,
-    name: "Sườn xào chua ngọt",
-    price: 109000,
-    img: "../img/img-monan/suonxaochuangot.png",
-    category: "thịt",
-  },
-  {
-    id: 18,
-    name: "Thịt kho trứng",
-    price: 109000,
-    img: "../img/img-monan/thitkhotrung.png",
-    category: "thịt",
-  },
-  {
-    id: 19,
-    name: "Rau luộc kho quẹt",
-    price: 109000,
-    img: "../img/img-monan/rauluockhoquet.png",
-    category: "Rau",
-  },
-  {
-    id: 20,
-    name: "Rau muống xào tỏi",
-    price: 59000,
-    img: "../img/img-monan/raumuongxaotoi.png",
-    category: "Rau",
-  },
-  {
-    id: 21,
-    name: "Khổ qua xào trứng",
-    price: 89000,
-    img: "../img/img-monan/khoquaxaotrung.png",
-    category: "Rau",
-  },
-  {
-    id: 22,
-    name: "Cải thìa xào nấm đông cô",
-    price: 89000,
-    img: "../img/img-monan/caithinamdongco.png",
-    category: "Rau",
-  },
-  {
-    id: 23,
-    name: "Trà đá chanh",
-    price: 15000,
-    img: "../img/img-monan/trada.png",
-    category: "ĐồUống",
-  },
-  {
-    id: 24,
-    name: "Bia",
-    price: 25000,
-    img: "../img/img-monan/bia.png",
-    category: "ĐồUống",
-  },
-
-  {
-    id: 25,
-    name: "Nước suối",
-    price: 10000,
-    img: "../img/img-monan/nuocsuoi.png",
-    category: "ĐồUống",
-  },
-  {
-    id: 26,
-    name: "Nước ngọt các loại",
-    price: 15000,
-    img: "../img/img-monan/nuocngot.png",
-    category: "ĐồUống",
-  },
-  {
-    id: 27,
-    name: "Yaourt trái cây",
-    price: 15000,
-    img: "../img/img-monan/Yaourt.png",
-    category: "trángmiệng",
-  },
-  {
-    id: 28,
-    name: "Chè Khúc Bạch",
-    price: 30000,
-    img: "../img/img-monan/chekhucbach.png",
-    category: "trángmiệng",
-  },
-];
+let menuData = [];
 
 // ============ HIỂN THỊ DANH SÁCH MÓN ============ //
 const menuContainer = document.getElementById("menu-items");
@@ -214,7 +16,7 @@ function renderMenu(filter = "all") {
     const div = document.createElement("div");
     div.classList.add("menu-item");
     div.innerHTML = `
-      <img src="${item.img}" alt="${
+      <img src="${item.image || item.img}" alt="${
       item.name
     }" onerror="this.src='../img/img-monan/default.png'">
       <h3>${item.name}</h3>
@@ -319,4 +121,12 @@ filterButtons.forEach((btn) => {
 });
 
 // ============ GỌI HÀM RENDER ============ //
-renderMenu();
+fetch('../api/get_menu.php')
+  .then(res => res.json())
+  .then(res => {
+    if (res.status === 'success') {
+      menuData = res.data;
+      renderMenu();
+    }
+  })
+  .catch(err => console.error("Lỗi tải menu:", err));

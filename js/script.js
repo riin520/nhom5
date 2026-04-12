@@ -20,18 +20,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Lấy dữ liệu từ form
       const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
       const date = document.getElementById("date").value;
       const time = document.getElementById("time").value;
+      const people = document.getElementById("people").value;
 
-      // Hiển thị thông tin đặt bàn
-      confirmationBox.innerHTML = `
-                <h3>Đặt bàn thành công!</h3>
-                <p>Cảm ơn <strong>${name}</strong> đã đặt bàn.</p>
-                <p>Thời gian: <strong>${date}</strong> lúc <strong>${time}</strong>.</p>
-            `;
-
-      // Reset form
-      form.reset();
+      fetch("../api/create_booking.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, phone, date, time, people })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.status === "success") {
+          // Hiển thị thông tin đặt bàn
+          confirmationBox.innerHTML = `
+                    <h3>Đặt bàn thành công!</h3>
+                    <p>Cảm ơn <strong>${name}</strong> đã đặt bàn.</p>
+                    <p>Thời gian: <strong>${date}</strong> lúc <strong>${time}</strong>.</p>
+                `;
+          // Reset form
+          form.reset();
+        } else {
+          alert("Lỗi: " + data.message);
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        alert("Lỗi kết nối tới Server, vui lòng thử lại!");
+      });
     });
   }
 });
